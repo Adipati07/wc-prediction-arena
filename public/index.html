@@ -3,1024 +3,1023 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🏆 WC 2026 Prediction Arena | Walrus Memory</title>
+  <title>WC Arena — FIFA 2026 Prediction Platform</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-    
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
     :root {
-      --bg: #030306;
-      --bg2: #0a0a14;
-      --card: rgba(255,255,255,0.03);
-      --card-hover: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.06);
-      --text: #e8e8e8;
-      --text-dim: #888;
-      --accent: #10b981;
-      --accent-glow: rgba(16,185,129,0.3);
-      --gold: #f59e0b;
-      --gold-glow: rgba(245,158,11,0.3);
-      --blue: #3b82f6;
-      --purple: #8b5cf6;
+      /* Backgrounds — Linear/Vercelesque */
+      --bg-0: #06060a;
+      --bg-1: #0a0a10;
+      --bg-2: #111118;
+      --bg-3: #18181f;
+      --bg-hover: rgba(255,255,255,0.04);
+
+      /* Borders — barely visible */
+      --border-subtle: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.14);
+
+      /* Text — never pure white */
+      --text-1: rgba(255,255,255,0.92);
+      --text-2: rgba(255,255,255,0.56);
+      --text-3: rgba(255,255,255,0.32);
+
+      /* Accents */
+      --green: #10b981;
+      --green-soft: rgba(16,185,129,0.12);
+      --green-glow: rgba(16,185,129,0.25);
       --red: #ef4444;
+      --red-soft: rgba(239,68,68,0.12);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245,158,11,0.12);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59,130,246,0.12);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139,92,246,0.12);
+
+      /* Spacing — 4px grid */
+      --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+      --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+      --sp-12: 48px; --sp-16: 64px; --sp-20: 80px;
+
+      /* Radius */
+      --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+      --r-full: 9999px;
+
+      /* Easing */
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-base: cubic-bezier(0.4, 0, 0.2, 1);
     }
-    
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: var(--bg-0);
+      color: var(--text-1);
       min-height: 100vh;
       overflow-x: hidden;
     }
-    
-    /* Animated background */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
+
+    /* ═══ MESH GRADIENT BACKGROUND ═══ */
+    .mesh-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 15%, rgba(16,185,129,0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(59,130,246,0.06), transparent),
+        radial-gradient(ellipse 50% 60% at 50% 90%, rgba(139,92,246,0.04), transparent);
     }
-    
-    .bg-glow {
-      position: fixed;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 600px;
-      background: radial-gradient(ellipse, rgba(16,185,129,0.15) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-      animation: pulse 4s ease-in-out infinite;
+
+    /* Subtle grid */
+    .grid-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 50% at 50% 30%, black, transparent);
     }
-    
-    @keyframes pulse {
-      0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
-    }
-    
-    /* Navigation */
+
+    /* ═══ NAVIGATION — Glassmorphism ═══ */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(3,3,6,0.8);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(6,6,10,0.8);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border-subtle);
+      height: 56px;
     }
-    
+
     .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%; padding: 0 var(--sp-6);
     }
-    
+
     .logo {
-      font-size: 20px;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      display: flex; align-items: center; gap: var(--sp-2);
+      font-size: 16px; font-weight: 700; letter-spacing: -0.03em;
     }
-    
-    .nav-links {
-      display: flex;
-      gap: 8px;
+
+    .logo-icon {
+      width: 28px; height: 28px; border-radius: var(--r-md);
+      background: linear-gradient(135deg, var(--green), #059669);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
     }
-    
+
+    .nav-links { display: flex; gap: var(--sp-1); }
+
     .nav-links a {
-      color: var(--text-dim);
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.2s;
+      color: var(--text-2); text-decoration: none;
+      padding: 6px 14px; border-radius: var(--r-md);
+      font-size: 13px; font-weight: 500;
+      transition: all 0.15s var(--ease-base);
     }
-    
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--text);
-      background: var(--card-hover);
+
+    .nav-links a:hover { color: var(--text-1); background: var(--bg-hover); }
+    .nav-links a.active { color: var(--text-1); }
+
+    .nav-right { display: flex; align-items: center; gap: var(--sp-3); }
+
+    .btn-wallet {
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: white; border: none;
+      padding: 8px 16px; border-radius: var(--r-md);
+      font-weight: 600; font-size: 13px;
+      cursor: pointer; transition: all 0.15s var(--ease-base);
+      box-shadow: 0 2px 8px rgba(16,185,129,0.2);
     }
-    
-    .nav-links a.active {
-      color: var(--accent);
+
+    .btn-wallet:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(16,185,129,0.3);
     }
-    
-    .wallet-btn {
-      background: linear-gradient(135deg, var(--accent), #059669);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    
-    .wallet-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 20px var(--accent-glow);
-    }
-    
-    /* Hero Section */
+
+    .btn-wallet:active { transform: scale(0.97); }
+
+    /* ═══ HERO SECTION ═══ */
     .hero {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       text-align: center;
-      padding: 80px 24px 60px;
+      padding: var(--sp-20) var(--sp-6) var(--sp-12);
+      max-width: 800px; margin: 0 auto;
     }
-    
+
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16,185,129,0.1);
-      border: 1px solid rgba(16,185,129,0.2);
-      padding: 8px 16px;
-      border-radius: 100px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: var(--sp-2);
+      background: var(--green-soft);
+      border: 1px solid rgba(16,185,129,0.15);
+      padding: 5px 14px; border-radius: var(--r-full);
+      font-size: 12px; font-weight: 500; color: var(--green);
+      margin-bottom: var(--sp-6);
+      letter-spacing: 0.01em;
     }
-    
+
+    .hero-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+    }
+
     .hero h1 {
-      font-size: clamp(40px, 6vw, 72px);
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: var(--sp-5);
     }
-    
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--gold), var(--blue));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--green), #06b6d4, var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    
-    .hero p {
-      font-size: 18px;
-      color: var(--text-dim);
-      max-width: 600px;
-      margin: 0 auto 40px;
-      line-height: 1.6;
+
+    .hero-sub {
+      font-size: 17px; color: var(--text-2);
+      max-width: 540px; margin: 0 auto var(--sp-8);
+      line-height: 1.65; letter-spacing: -0.01em;
     }
-    
+
     .hero-actions {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
+      display: flex; gap: var(--sp-3); justify-content: center; flex-wrap: wrap;
     }
-    
+
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #059669);
-      color: white;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: white; border: none;
+      padding: 12px 24px; border-radius: var(--r-lg);
+      font-weight: 600; font-size: 15px;
+      cursor: pointer; transition: all 0.15s var(--ease-base);
+      box-shadow: 0 2px 12px rgba(16,185,129,0.2);
+      display: inline-flex; align-items: center; gap: var(--sp-2);
     }
-    
+
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px var(--accent-glow);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(16,185,129,0.3);
     }
-    
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      background: var(--bg-2); color: var(--text-1);
       border: 1px solid var(--border);
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 16px;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      padding: 12px 24px; border-radius: var(--r-lg);
+      font-weight: 600; font-size: 15px;
+      cursor: pointer; transition: all 0.15s var(--ease-base);
+      display: inline-flex; align-items: center; gap: var(--sp-2);
     }
-    
-    .btn-secondary:hover {
-      background: var(--card-hover);
-      border-color: rgba(255,255,255,0.1);
+
+    .btn-ghost:hover {
+      background: var(--bg-3); border-color: var(--border-hover);
     }
-    
-    /* Stats Bar */
+
+    /* ═══ STATS BAR — Compact ═══ */
     .stats-bar {
-      position: relative;
-      z-index: 1;
-      max-width: 800px;
-      margin: 0 auto 60px;
-      padding: 0 24px;
+      position: relative; z-index: 1;
+      max-width: 720px; margin: 0 auto var(--sp-12);
+      padding: 0 var(--sp-6);
     }
-    
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+
+    .stats-row {
+      display: flex; border-radius: var(--r-xl); overflow: hidden;
+      border: 1px solid var(--border-subtle);
     }
-    
-    .stat-card {
-      background: var(--bg2);
-      padding: 24px;
-      text-align: center;
+
+    .stat-item {
+      flex: 1; text-align: center;
+      padding: var(--sp-5) var(--sp-4);
+      background: var(--bg-1);
+      border-right: 1px solid var(--border-subtle);
     }
-    
-    .stat-value {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 4px;
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 24px; font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-1);
+      font-variant-numeric: tabular-nums;
     }
-    
+
+    .stat-num.green { color: var(--green); }
+    .stat-num.gold { color: var(--gold); }
+    .stat-num.blue { color: var(--blue); }
+    .stat-num.purple { color: var(--purple); }
+
     .stat-label {
-      font-size: 12px;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 11px; color: var(--text-3);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-top: 2px; font-weight: 500;
     }
-    
-    /* Live Matches Section */
-    .section {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto 80px;
-      padding: 0 24px;
+
+    /* ═══ CATEGORY TABS — Polymarket Style ═══ */
+    .section-wrap {
+      position: relative; z-index: 1;
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 var(--sp-6);
     }
-    
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--sp-5);
     }
-    
+
     .section-title {
-      font-size: 24px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex; align-items: center; gap: var(--sp-3);
     }
-    
-    .section-title .badge {
-      background: rgba(239,68,68,0.1);
-      color: var(--red);
-      padding: 4px 10px;
-      border-radius: 100px;
-      font-size: 12px;
-      font-weight: 600;
-      animation: pulse-badge 2s ease-in-out infinite;
+
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red);
+      animation: pulse 1.5s ease-in-out infinite;
     }
-    
-    @keyframes pulse-badge {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+
+    .pill-tabs {
+      display: flex; gap: var(--sp-1);
     }
-    
-    /* Match Cards */
+
+    .pill {
+      padding: 6px 16px; border-radius: var(--r-full);
+      font-size: 13px; font-weight: 500;
+      color: var(--text-2); cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      transition: all 0.15s var(--ease-base);
+      white-space: nowrap;
+    }
+
+    .pill:hover { color: var(--text-1); border-color: var(--border); }
+    .pill.active {
+      background: var(--green); color: white;
+      border-color: var(--green);
+    }
+
+    /* ═══ MATCH GRID ═══ */
     .match-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-16);
     }
-    
+
+    /* Stagger animation */
+    .match-grid > * {
+      opacity: 0;
+      animation: fadeUp 0.4s var(--ease) forwards;
+    }
+    .match-grid > *:nth-child(1) { animation-delay: 0.03s; }
+    .match-grid > *:nth-child(2) { animation-delay: 0.06s; }
+    .match-grid > *:nth-child(3) { animation-delay: 0.09s; }
+    .match-grid > *:nth-child(4) { animation-delay: 0.12s; }
+    .match-grid > *:nth-child(5) { animation-delay: 0.15s; }
+    .match-grid > *:nth-child(6) { animation-delay: 0.18s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .match-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      transition: all 0.3s;
+      background: var(--bg-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      transition: all 0.2s var(--ease-base);
       cursor: pointer;
       position: relative;
-      overflow: hidden;
     }
-    
-    .match-card:hover {
-      background: var(--card-hover);
-      border-color: rgba(255,255,255,0.1);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-    }
-    
-    .match-card.live {
-      border-color: rgba(239,68,68,0.3);
-    }
-    
-    .match-card.live::before {
+
+    /* Mouse spotlight */
+    .match-card::after {
       content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
-      background-size: 200% 100%;
-      animation: live-bar 2s linear infinite;
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      opacity: 0; transition: opacity 0.2s;
+      background: radial-gradient(
+        500px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255,255,255,0.03), transparent 40%
+      );
+      pointer-events: none;
     }
-    
-    @keyframes live-bar {
-      0% { background-position: 0% 0%; }
-      100% { background-position: 200% 0%; }
+
+    .match-card:hover::after { opacity: 1; }
+
+    .match-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px -8px rgba(0,0,0,0.4);
     }
-    
-    .match-status {
-      display: inline-flex;
+
+    .match-card.live { border-color: rgba(239,68,68,0.15); }
+
+    /* Status bar inside card */
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px var(--sp-5);
+      background: rgba(0,0,0,0.2);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; font-weight: 600;
+    }
+
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--r-full);
+    }
+
+    .status-badge.live {
+      background: var(--red-soft); color: var(--red);
+    }
+
+    .status-badge.upcoming {
+      background: var(--blue-soft); color: var(--blue);
+    }
+
+    .status-badge.finished {
+      background: var(--green-soft); color: var(--green);
+    }
+
+    .card-group {
+      color: var(--text-3); font-size: 11px;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    /* Teams area */
+    .card-teams {
+      display: grid; grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 16px;
-      padding: 4px 10px;
-      border-radius: 100px;
+      padding: var(--sp-5) var(--sp-5);
+      gap: var(--sp-4);
     }
-    
-    .match-status.live {
-      background: rgba(239,68,68,0.1);
-      color: var(--red);
-    }
-    
-    .match-status.upcoming {
-      background: rgba(59,130,246,0.1);
-      color: var(--blue);
-    }
-    
-    .match-status.finished {
-      background: rgba(16,185,129,0.1);
-      color: var(--accent);
-    }
-    
-    .match-teams {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    
-    .team {
-      flex: 1;
-      text-align: center;
-    }
-    
+
+    .team { text-align: center; }
+
     .team-flag {
-      font-size: 36px;
-      margin-bottom: 8px;
+      font-size: 40px; line-height: 1;
+      margin-bottom: var(--sp-2);
     }
-    
+
     .team-name {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    
-    .match-vs {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-dim);
-      padding: 0 16px;
+
+    .vs-col {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 2px;
     }
-    
-    .match-score {
-      font-size: 32px;
-      font-weight: 900;
-      color: var(--accent);
+
+    .score-big {
+      font-size: 28px; font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--green);
     }
-    
-    .match-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--text-dim);
+
+    .vs-text {
+      font-size: 13px; font-weight: 600;
+      color: var(--text-3);
     }
-    
-    .match-group {
-      background: var(--card);
-      padding: 4px 10px;
-      border-radius: 6px;
+
+    /* Prediction buttons inside card */
+    .card-predict {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--sp-2);
+      padding: 0 var(--sp-5) var(--sp-5);
     }
-    
-    /* Prediction Form */
-    .predict-form {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: none;
-    }
-    
-    .match-card:hover .predict-form {
-      display: block;
-    }
-    
-    .predict-inputs {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    
-    .predict-input {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 700;
+
+    .pred-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-md);
+      padding: 10px 8px;
       text-align: center;
-      width: 60px;
-    }
-    
-    .predict-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-    
-    .predict-btn {
-      background: linear-gradient(135deg, var(--accent), #059669);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
+      transition: all 0.15s var(--ease-base);
       cursor: pointer;
-      transition: all 0.2s;
     }
-    
-    .predict-btn:hover {
-      transform: scale(1.05);
+
+    .pred-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
     }
-    
-    /* Features Section */
+
+    .pred-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .pred-label {
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-3);
+      margin-bottom: 2px;
+    }
+
+    .pred-value {
+      font-size: 16px; font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Card footer */
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px var(--sp-5);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px; color: var(--text-3);
+    }
+
+    .card-foot-left, .card-foot-right {
+      display: flex; align-items: center; gap: var(--sp-2);
+    }
+
+    /* ═══ FEATURES GRID ═══ */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-16);
     }
-    
-    .feature-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
-      transition: all 0.3s;
+
+    .feat-card {
+      background: var(--bg-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-xl);
+      padding: var(--sp-8);
+      transition: all 0.2s var(--ease-base);
     }
-    
-    .feature-card:hover {
-      background: var(--card-hover);
-      transform: translateY(-4px);
+
+    .feat-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
     }
-    
-    .feature-icon {
-      font-size: 40px;
-      margin-bottom: 16px;
+
+    .feat-icon {
+      font-size: 32px; margin-bottom: var(--sp-4);
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--r-lg);
+      background: var(--bg-2);
     }
-    
-    .feature-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 8px;
+
+    .feat-title {
+      font-size: 15px; font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: var(--sp-2);
     }
-    
-    .feature-desc {
-      font-size: 14px;
-      color: var(--text-dim);
-      line-height: 1.6;
+
+    .feat-desc {
+      font-size: 13px; color: var(--text-2);
+      line-height: 1.55;
     }
-    
-    /* Leaderboard */
-    .leaderboard-table {
-      width: 100%;
-      border-collapse: collapse;
+
+    /* ═══ LEADERBOARD ═══ */
+    .lb-wrap {
+      background: var(--bg-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      margin-bottom: var(--sp-16);
     }
-    
-    .leaderboard-table th {
+
+    .lb-table { width: 100%; border-collapse: collapse; }
+
+    .lb-table th {
       text-align: left;
-      padding: 12px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border);
+      padding: var(--sp-3) var(--sp-5);
+      font-size: 11px; font-weight: 600;
+      color: var(--text-3);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-2);
     }
-    
-    .leaderboard-table td {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
+
+    .lb-table td {
+      padding: var(--sp-4) var(--sp-5);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
     }
-    
-    .leaderboard-table tr:hover {
-      background: var(--card-hover);
+
+    .lb-table tr:last-child td { border-bottom: none; }
+
+    .lb-table tr:hover td { background: var(--bg-hover); }
+
+    .rank-cell {
+      font-weight: 800; font-size: 16px;
+      width: 50px; font-variant-numeric: tabular-nums;
     }
-    
-    .rank {
-      font-weight: 800;
-      font-size: 18px;
-      width: 60px;
-    }
-    
-    .rank.gold { color: var(--gold); }
-    .rank.silver { color: #94a3b8; }
-    .rank.bronze { color: #d97706; }
-    
+
+    .rank-cell.g { color: var(--gold); }
+    .rank-cell.s { color: #94a3b8; }
+    .rank-cell.b { color: #d97706; }
+
     .user-cell {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: var(--sp-3);
     }
-    
-    .user-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
+
+    .avatar {
+      width: 32px; height: 32px; border-radius: var(--r-md);
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; color: white;
     }
-    
-    .points {
-      font-weight: 700;
-      color: var(--accent);
+
+    .points-cell {
+      font-weight: 700; color: var(--green);
+      font-variant-numeric: tabular-nums;
     }
-    
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      z-index: 1000;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.3s;
+
+    .empty-row td {
+      text-align: center; padding: var(--sp-12);
+      color: var(--text-3); font-size: 14px;
     }
-    
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    
-    .toast.success { border-color: var(--accent); }
-    .toast.error { border-color: var(--red); }
-    
-    /* Footer */
+
+    /* ═══ FOOTER ═══ */
     footer {
-      position: relative;
-      z-index: 1;
-      border-top: 1px solid var(--border);
-      padding: 40px 24px;
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border-subtle);
+      padding: var(--sp-10) var(--sp-6);
       text-align: center;
     }
-    
+
     .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 16px;
+      display: flex; justify-content: center; gap: var(--sp-6);
+      margin-bottom: var(--sp-4);
     }
-    
+
     .footer-links a {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 14px;
-      transition: color 0.2s;
+      color: var(--text-3); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      transition: color 0.15s;
     }
-    
-    .footer-links a:hover {
-      color: var(--text);
-    }
-    
+
+    .footer-links a:hover { color: var(--text-2); }
+
     .footer-copy {
-      color: var(--text-dim);
-      font-size: 12px;
+      color: var(--text-3); font-size: 12px;
+      letter-spacing: -0.01em;
     }
-    
-    /* Mobile Responsive */
+
+    /* ═══ TOAST ═══ */
+    .toast {
+      position: fixed; bottom: var(--sp-6); right: var(--sp-6);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: var(--sp-4) var(--sp-5);
+      display: flex; align-items: center; gap: var(--sp-3);
+      z-index: 1000;
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.3s var(--ease);
+      font-size: 14px; font-weight: 500;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.ok { border-color: var(--green); }
+    .toast.err { border-color: var(--red); }
+
+    /* ═══ RESPONSIVE ═══ */
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-row { flex-wrap: wrap; }
+      .stat-item { flex: 1 1 50%; border-bottom: 1px solid var(--border-subtle); }
+      .stat-item:nth-child(2) { border-right: none; }
       .match-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 36px; }
-      .hero-actions { flex-direction: column; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .pill-tabs { overflow-x: auto; scrollbar-width: none; }
+      .features-grid { grid-template-columns: 1fr; }
     }
-    
+
     /* Scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.1); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+
+    /* Skeleton loading */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s ease-in-out infinite;
+      border-radius: var(--r-md);
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-  
-  <!-- Navigation -->
+  <div class="mesh-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- NAV -->
   <nav>
     <div class="nav-inner">
-      <div class="logo">⚽ WC Arena</div>
+      <div class="logo">
+        <div class="logo-icon">⚽</div>
+        <span>WC Arena</span>
+      </div>
       <div class="nav-links">
         <a href="#matches" class="active">Matches</a>
-        <a href="#predict">Predict</a>
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#features">Features</a>
+        <a href="/leagues.html">Leagues</a>
+        <a href="/profile.html">Profile</a>
+        <a href="/features.html">Features</a>
       </div>
-      <button class="wallet-btn" onclick="connectWallet()">Connect Wallet</button>
+      <div class="nav-right">
+        <button class="btn-wallet" onclick="connectWallet()">🔗 Connect Wallet</button>
+      </div>
     </div>
   </nav>
-  
-  <!-- Hero Section -->
+
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-badge">
-      <span>🏆</span>
+      <span class="dot"></span>
       Walrus Memory World Cup Hackathon
     </div>
-    <h1>Predict. Score. <span>Win.</span></h1>
-    <p>The first fully on-chain FIFA World Cup 2026 prediction platform. Your predictions stored permanently on Walrus via Sui blockchain.</p>
+    <h1>Predict the World Cup.<br><span class="gradient">Win on-chain.</span></h1>
+    <p class="hero-sub">The first fully on-chain FIFA 2026 prediction platform. Make predictions, compete with friends, and earn WAL tokens — all stored permanently on Sui + Walrus.</p>
     <div class="hero-actions">
-      <button class="btn-primary" onclick="scrollToMatches()">
-        ⚽ Start Predicting
+      <button class="btn-primary" onclick="document.getElementById('matches').scrollIntoView({behavior:'smooth'})">
+        ⚡ Start Predicting
       </button>
-      <button class="btn-secondary" onclick="window.open('/features.html')">
-        ✨ Explore Features
+      <button class="btn-ghost" onclick="window.location='/features.html'">
+        Explore Features →
       </button>
     </div>
   </section>
-  
-  <!-- Stats Bar -->
+
+  <!-- STATS -->
   <div class="stats-bar">
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value" id="total-matches">--</div>
-        <div class="stat-label">Total Matches</div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num green" id="s-matches">—</div>
+        <div class="stat-label">Matches</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="total-predictions">--</div>
-        <div class="stat-label">Predictions Made</div>
+      <div class="stat-item">
+        <div class="stat-num blue" id="s-preds">—</div>
+        <div class="stat-label">Predictions</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="live-count">--</div>
+      <div class="stat-item">
+        <div class="stat-num gold" id="s-live">—</div>
         <div class="stat-label">Live Now</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" id="prize-pool">$2000+</div>
-        <div class="stat-label">WAL Prize Pool</div>
+      <div class="stat-item">
+        <div class="stat-num purple">$2K+</div>
+        <div class="stat-label">WAL Prize</div>
       </div>
     </div>
   </div>
-  
-  <!-- Live Matches -->
-  <section class="section" id="matches">
-    <div class="section-header">
+
+  <!-- MATCHES -->
+  <div class="section-wrap" id="matches">
+    <div class="section-head">
       <div class="section-title">
-        <span>🔴</span>
-        Live & Upcoming Matches
-        <span class="badge" id="live-badge">LIVE</span>
+        <span class="live-dot"></span>
+        Matches
       </div>
-      <select id="filter" style="background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:14px;">
-        <option value="all">All Matches</option>
-        <option value="live">🔴 Live</option>
-        <option value="upcoming">⏰ Upcoming</option>
-        <option value="finished">✅ Finished</option>
-      </select>
+      <div class="pill-tabs" id="filter-tabs">
+        <button class="pill active" data-f="all">All</button>
+        <button class="pill" data-f="live">🔴 Live</button>
+        <button class="pill" data-f="upcoming">Upcoming</button>
+        <button class="pill" data-f="finished">Finished</button>
+      </div>
     </div>
-    <div class="match-grid" id="match-grid">
-      <!-- Matches loaded dynamically -->
-    </div>
-  </section>
-  
-  <!-- Features -->
-  <section class="section" id="features">
-    <div class="section-header">
-      <div class="section-title">✨ Features</div>
+    <div class="match-grid" id="match-grid"></div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="section-wrap" id="features">
+    <div class="section-head">
+      <div class="section-title">Why WC Arena?</div>
     </div>
     <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🔐</div>
-        <div class="feature-title">Sui Wallet Auth</div>
-        <div class="feature-desc">Login with your Sui wallet. No passwords, no emails. Just sign and go.</div>
+      <div class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <div class="feat-title">Sui Wallet Login</div>
+        <div class="feat-desc">No passwords. Sign a message with your Sui wallet and you're in.</div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">⛓️</div>
-        <div class="feature-title">On-Chain Storage</div>
-        <div class="feature-desc">Predictions stored permanently on Walrus via Sui blockchain. Immutable & verifiable.</div>
+      <div class="feat-card">
+        <div class="feat-icon">⛓️</div>
+        <div class="feat-title">On-Chain Storage</div>
+        <div class="feat-desc">Predictions stored permanently on Walrus via Sui. Immutable & verifiable.</div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">🤖</div>
-        <div class="feature-title">Auto-Scoring</div>
-        <div class="feature-desc">Automatic scoring when matches end. No manual input needed.</div>
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">Auto-Scoring</div>
+        <div class="feat-desc">Matches scored automatically when they end. Zero manual work.</div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">👥</div>
-        <div class="feature-title">Leagues & Groups</div>
-        <div class="feature-desc">Create private leagues with friends. Compete on separate leaderboards.</div>
+      <div class="feat-card">
+        <div class="feat-icon">👥</div>
+        <div class="feat-title">Leagues</div>
+        <div class="feat-desc">Create private leagues, invite friends, compete on separate leaderboards.</div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">📊</div>
-        <div class="feature-title">Live Dashboard</div>
-        <div class="feature-desc">Real-time match updates, scores, and statistics.</div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Live Dashboard</div>
+        <div class="feat-desc">Real-time scores, match timelines, and prediction stats.</div>
       </div>
-      <div class="feature-card">
-        <div class="feature-icon">🏆</div>
-        <div class="feature-title">Achievements</div>
-        <div class="feature-desc">Earn badges for streaks, accuracy, and participation.</div>
+      <div class="feat-card">
+        <div class="feat-icon">🏆</div>
+        <div class="feat-title">Achievements</div>
+        <div class="feat-desc">Earn badges for streaks, accuracy, and milestones.</div>
       </div>
     </div>
-  </section>
-  
-  <!-- Leaderboard -->
-  <section class="section" id="leaderboard">
-    <div class="section-header">
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="section-wrap" id="leaderboard">
+    <div class="section-head">
       <div class="section-title">🏆 Leaderboard</div>
     </div>
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;">
-      <table class="leaderboard-table">
+    <div class="lb-wrap">
+      <table class="lb-table">
         <thead>
           <tr>
-            <th>Rank</th>
+            <th>#</th>
             <th>Player</th>
             <th>Predictions</th>
             <th>Accuracy</th>
             <th>Points</th>
           </tr>
         </thead>
-        <tbody id="leaderboard-body">
-          <tr>
-            <td colspan="5" style="text-align:center;padding:40px;color:var(--text-dim);">
-              No predictions yet. Be the first!
-            </td>
+        <tbody id="lb-body">
+          <tr class="empty-row">
+            <td colspan="5">No predictions yet — be the first! ⚡</td>
           </tr>
         </tbody>
       </table>
     </div>
-  </section>
-  
-  <!-- Toast -->
-  <div class="toast" id="toast">
-    <span id="toast-icon">✅</span>
-    <span id="toast-msg">Success!</span>
   </div>
-  
-  <!-- Footer -->
+
+  <!-- FOOTER -->
   <footer>
     <div class="footer-links">
       <a href="https://github.com/Adipati07/wc-prediction-arena" target="_blank">GitHub</a>
-      <a href="/api/health">API Health</a>
+      <a href="/api/health">API</a>
       <a href="/features.html">Features</a>
-      <a href="https://parliament-duration-verified-pride.trycloudflare.com">Live Demo</a>
     </div>
-    <div class="footer-copy">
-      Built for Walrus Memory World Cup Hackathon • Powered by Sui & Walrus
-    </div>
+    <div class="footer-copy">Built for Walrus Memory World Cup Hackathon • Powered by Sui & Walrus</div>
   </footer>
-  
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg"></span>
+  </div>
+
   <script>
     const API = '';
-    let sessionId = localStorage.getItem('wc-session');
-    
-    // Toast notification
-    function showToast(msg, type = 'success') {
-      const toast = document.getElementById('toast');
-      const icon = document.getElementById('toast-icon');
-      const msgEl = document.getElementById('toast-msg');
-      
-      icon.textContent = type === 'success' ? '✅' : '❌';
-      msgEl.textContent = msg;
-      toast.className = `toast ${type} show`;
-      
-      setTimeout(() => toast.className = 'toast', 3000);
+    const sid = localStorage.getItem('wc-session');
+
+    // Toast
+    function toast(msg, ok = true) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = ok ? '✅' : '❌';
+      document.getElementById('toast-msg').textContent = msg;
+      t.className = `toast ${ok ? 'ok' : 'err'} show`;
+      setTimeout(() => t.className = 'toast', 3000);
     }
-    
-    // Connect wallet (placeholder)
-    function connectWallet() {
-      showToast('Wallet connection coming soon!', 'error');
+
+    // Wallet placeholder
+    function connectWallet() { toast('Wallet connection coming soon!', false); }
+
+    // Flags
+    const FLAGS = {Qatar:'🇶🇦',Ecuador:'🇪🇨',Senegal:'🇸🇳',Netherlands:'🇳🇱',England:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',Iran:'🇮🇷',USA:'🇺🇸',Wales:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',Argentina:'🇦🇷','Saudi Arabia':'🇸🇦',Mexico:'🇲🇽',Poland:'🇵🇱',France:'🇫🇷',Australia:'🇦🇺',Denmark:'🇩🇰',Tunisia:'🇹🇳',Spain:'🇪🇸','Costa Rica':'🇨🇷',Germany:'🇩🇪',Japan:'🇯🇵',Belgium:'🇧🇪',Canada:'🇨🇦',Morocco:'🇲🇦',Croatia:'🇭🇷',Brazil:'🇧🇷',Serbia:'🇷🇸',Switzerland:'🇨🇭',Cameroon:'🇨🇲',Portugal:'🇵🇹',Ghana:'🇬🇭',Uruguay:'🇺🇾','South Korea':'🇰🇷',Ecuador:'🇪🇨',Qatar:'🇶🇦'};
+
+    function flag(t) { return FLAGS[t] || '🏳️'; }
+
+    function fmtDate(d) {
+      if (!d) return '';
+      const dt = new Date(d);
+      return dt.toLocaleDateString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
     }
-    
-    // Scroll to matches
-    function scrollToMatches() {
-      document.getElementById('matches').scrollIntoView({ behavior: 'smooth' });
+
+    // Mouse spotlight on cards
+    function attachSpotlight() {
+      document.querySelectorAll('.match-card').forEach(c => {
+        c.addEventListener('mousemove', e => {
+          const r = c.getBoundingClientRect();
+          c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
     }
-    
-    // Load matches
+
+    // Filter tabs
+    let curFilter = 'all';
+    document.getElementById('filter-tabs').addEventListener('click', e => {
+      const pill = e.target.closest('.pill');
+      if (!pill) return;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      curFilter = pill.dataset.f;
+      renderMatches();
+    });
+
+    // Data
+    let allMatches = [];
+
     async function loadMatches() {
       try {
-        const res = await fetch(`${API}/api/matches`);
-        const data = await res.json();
-        
-        if (data.success) {
-          renderMatches(data.matches);
-          document.getElementById('total-matches').textContent = data.matches.length;
+        const r = await fetch(`${API}/api/matches`);
+        const d = await r.json();
+        if (d.success) {
+          allMatches = d.matches;
+          document.getElementById('s-matches').textContent = allMatches.length;
+          renderMatches();
         }
-      } catch (err) {
-        console.error('Failed to load matches:', err);
-      }
+      } catch(e) { console.error(e); }
     }
-    
-    // Render matches
-    function renderMatches(matches) {
+
+    function getStatus(m) {
+      if (m.status === 'live') return 'live';
+      if (m.status === 'finished' || m.finished === 'TRUE') return 'finished';
+      return 'upcoming';
+    }
+
+    function renderMatches() {
       const grid = document.getElementById('match-grid');
-      const filter = document.getElementById('filter').value;
-      
-      let filtered = matches;
-      if (filter === 'live') filtered = matches.filter(m => m.status === 'live');
-      else if (filter === 'upcoming') filtered = matches.filter(m => m.status === 'upcoming');
-      else if (filter === 'finished') filtered = matches.filter(m => m.status === 'finished');
-      
-      // Show first 12
-      filtered = filtered.slice(0, 12);
-      
-      grid.innerHTML = filtered.map(match => `
-        <div class="match-card ${match.status === 'live' ? 'live' : ''}" data-id="${match.id}">
-          <div class="match-status ${match.status}">
-            ${match.status === 'live' ? '🔴 LIVE' : match.status === 'upcoming' ? '⏰ Upcoming' : '✅ Finished'}
-            ${match.status === 'live' ? `<span>${match.timeElapsed || ''}</span>` : ''}
+      let list = allMatches;
+      if (curFilter !== 'all') list = list.filter(m => getStatus(m) === curFilter);
+      list = list.slice(0, 12);
+
+      grid.innerHTML = list.map(m => {
+        const st = getStatus(m);
+        return `
+        <div class="match-card ${st === 'live' ? 'live' : ''}">
+          <div class="card-top">
+            <span class="status-badge ${st}">
+              ${st === 'live' ? '🔴 LIVE' : st === 'upcoming' ? '⏰ UPCOMING' : '✅ FT'}
+              ${st === 'live' && m.timeElapsed ? ' · ' + m.timeElapsed : ''}
+            </span>
+            <span class="card-group">Group ${m.group || '?'}</span>
           </div>
-          <div class="match-teams">
+          <div class="card-teams">
             <div class="team">
-              <div class="team-flag">${getFlag(match.homeTeam)}</div>
-              <div class="team-name">${match.homeTeam}</div>
+              <div class="team-flag">${flag(m.homeTeam)}</div>
+              <div class="team-name">${m.homeTeam}</div>
             </div>
-            <div class="match-vs">
-              ${match.status === 'finished' || match.status === 'live' 
-                ? `<div class="match-score">${match.homeScore ?? 0} - ${match.awayScore ?? 0}</div>` 
-                : 'vs'}
+            <div class="vs-col">
+              ${st !== 'upcoming'
+                ? `<div class="score-big">${m.homeScore ?? 0} – ${m.awayScore ?? 0}</div>`
+                : `<div class="vs-text">VS</div>`}
             </div>
             <div class="team">
-              <div class="team-flag">${getFlag(match.awayTeam)}</div>
-              <div class="team-name">${match.awayTeam}</div>
+              <div class="team-flag">${flag(m.awayTeam)}</div>
+              <div class="team-name">${m.awayTeam}</div>
             </div>
           </div>
-          <div class="match-meta">
-            <span class="match-group">Group ${match.group}</span>
-            <span>${formatDate(match.date)}</span>
-          </div>
-          ${match.status === 'upcoming' ? `
-          <div class="predict-form">
-            <div class="predict-inputs">
-              <input type="number" class="predict-input" id="home-${match.id}" min="0" max="20" placeholder="0">
-              <span style="font-weight:700;color:var(--text-dim)">-</span>
-              <input type="number" class="predict-input" id="away-${match.id}" min="0" max="20" placeholder="0">
-              <button class="predict-btn" onclick="submitPrediction('${match.id}', '${match.homeTeam}', '${match.awayTeam}')">Predict</button>
+          ${st === 'upcoming' ? `
+          <div class="card-predict">
+            <div class="pred-btn" onclick="event.stopPropagation();predictMatch('${m.id}','${m.homeTeam}','${m.awayTeam}',0)">
+              <div class="pred-label">${m.homeTeam.slice(0,3).toUpperCase()}</div>
+              <div class="pred-value">Win</div>
+            </div>
+            <div class="pred-btn" onclick="event.stopPropagation();predictMatch('${m.id}','${m.homeTeam}','${m.awayTeam}',1)">
+              <div class="pred-label">Draw</div>
+              <div class="pred-value">X</div>
+            </div>
+            <div class="pred-btn" onclick="event.stopPropagation();predictMatch('${m.id}','${m.homeTeam}','${m.awayTeam}',2)">
+              <div class="pred-label">${m.awayTeam.slice(0,3).toUpperCase()}</div>
+              <div class="pred-value">Win</div>
+            </div>
+          </div>` : ''}
+          <div class="card-foot">
+            <div class="card-foot-left">
+              <span>${fmtDate(m.date)}</span>
+            </div>
+            <div class="card-foot-right">
+              <a href="/match.html?id=${m.id}" style="color:var(--text-3);text-decoration:none;">Details →</a>
             </div>
           </div>
-          ` : ''}
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
+
+      attachSpotlight();
     }
-    
-    // Get flag emoji from country name
-    function getFlag(team) {
-      const flags = {
-        'Qatar': '🇶🇦', 'Ecuador': '🇪🇨', 'Senegal': '🇸🇳', 'Netherlands': '🇳🇱',
-        'England': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'Iran': '🇮🇷', 'USA': '🇺🇸', 'Wales': '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
-        'Argentina': '🇦🇷', 'Saudi Arabia': '🇸🇦', 'Mexico': '🇲🇽', 'Poland': '🇵🇱',
-        'France': '🇫🇷', 'Australia': '🇦🇺', 'Denmark': '🇩🇰', 'Tunisia': '🇹🇳',
-        'Spain': '🇪🇸', 'Costa Rica': '🇨🇷', 'Germany': '🇩🇪', 'Japan': '🇯🇵',
-        'Belgium': '🇧🇪', 'Canada': '🇨🇦', 'Morocco': '🇲🇦', 'Croatia': '🇭🇷',
-        'Brazil': '🇧🇷', 'Serbia': '🇷🇸', 'Switzerland': '🇨🇭', 'Cameroon': '🇨🇲',
-        'Portugal': '🇵🇹', 'Ghana': '🇬🇭', 'Uruguay': '🇺🇾', 'South Korea': '🇰🇷',
-      };
-      return flags[team] || '🏳️';
-    }
-    
-    // Format date
-    function formatDate(dateStr) {
-      if (!dateStr) return '';
-      const d = new Date(dateStr);
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    }
-    
-    // Submit prediction
-    async function submitPrediction(matchId, homeTeam, awayTeam) {
-      const homeScore = document.getElementById(`home-${matchId}`).value;
-      const awayScore = document.getElementById(`away-${matchId}`).value;
-      
-      if (homeScore === '' || awayScore === '') {
-        showToast('Please enter scores', 'error');
-        return;
-      }
-      
+
+    // Quick predict
+    async function predictMatch(id, home, away, result) {
+      // result: 0=home win, 1=draw, 2=away win
+      let hs, as;
+      if (result === 0) { hs = 1; as = 0; }
+      else if (result === 1) { hs = 0; as = 0; }
+      else { hs = 0; as = 1; }
+
       try {
-        const res = await fetch(`${API}/api/predict`, {
+        const r = await fetch(`${API}/api/predict`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            userId: sessionId || 'anonymous',
+            userId: sid || 'anon',
             username: 'User',
-            matchId,
-            homeScore: parseInt(homeScore),
-            awayScore: parseInt(awayScore)
+            matchId: id,
+            homeScore: hs,
+            awayScore: as
           })
         });
-        
-        const data = await res.json();
-        
-        if (data.success) {
-          showToast(`Prediction saved: ${homeTeam} ${homeScore}-${awayScore} ${awayTeam}`);
-        } else {
-          showToast(data.error || 'Failed to save', 'error');
-        }
-      } catch (err) {
-        showToast('Network error', 'error');
-      }
+        const d = await r.json();
+        if (d.success) toast(`${home} vs ${away} — prediction saved!`);
+        else toast(d.error || 'Failed', false);
+      } catch(e) { toast('Network error', false); }
     }
-    
-    // Load leaderboard
+
+    // Leaderboard
     async function loadLeaderboard() {
       try {
-        const res = await fetch(`${API}/api/leaderboard`);
-        const data = await res.json();
-        
-        if (data.success && data.leaderboard.length > 0) {
-          const tbody = document.getElementById('leaderboard-body');
-          tbody.innerHTML = data.leaderboard.map((entry, i) => `
+        const r = await fetch(`${API}/api/leaderboard`);
+        const d = await r.json();
+        if (d.success && d.leaderboard.length) {
+          document.getElementById('s-preds').textContent = d.leaderboard.reduce((s,e) => s + e.totalPredictions, 0);
+          const tbody = document.getElementById('lb-body');
+          tbody.innerHTML = d.leaderboard.map((e, i) => `
             <tr>
-              <td class="rank ${i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : ''}">${entry.rank}</td>
-              <td>
-                <div class="user-cell">
-                  <div class="user-avatar">${entry.username.charAt(0).toUpperCase()}</div>
-                  <span>${entry.username}</span>
-                </div>
-              </td>
-              <td>${entry.totalPredictions}</td>
-              <td>${entry.accuracy}%</td>
-              <td class="points">${entry.totalPoints} pts</td>
+              <td class="rank-cell ${i===0?'g':i===1?'s':i===2?'b':''}">${e.rank}</td>
+              <td><div class="user-cell"><div class="avatar">${e.username.charAt(0).toUpperCase()}</div><span>${e.username}</span></div></td>
+              <td>${e.totalPredictions}</td>
+              <td>${e.accuracy}%</td>
+              <td class="points-cell">${e.totalPoints} pts</td>
             </tr>
           `).join('');
-          
-          document.getElementById('total-predictions').textContent = 
-            data.leaderboard.reduce((sum, e) => sum + e.totalPredictions, 0);
         }
-      } catch (err) {
-        console.error('Failed to load leaderboard:', err);
-      }
+      } catch(e) { console.error(e); }
     }
-    
-    // Load dashboard stats
+
+    // Dashboard
     async function loadDashboard() {
       try {
-        const res = await fetch(`${API}/api/dashboard`);
-        const data = await res.json();
-        
-        if (data.success) {
-          document.getElementById('live-count').textContent = data.live.count;
-        }
-      } catch (err) {
-        console.error('Failed to load dashboard:', err);
-      }
+        const r = await fetch(`${API}/api/dashboard`);
+        const d = await r.json();
+        if (d.success) document.getElementById('s-live').textContent = d.live?.count || 0;
+      } catch(e) { console.error(e); }
     }
-    
-    // Filter change
-    document.getElementById('filter').addEventListener('change', loadMatches);
-    
-    // Initialize
+
+    // Init
     loadMatches();
     loadLeaderboard();
     loadDashboard();
-    
-    // Auto-refresh every 30 seconds
-    setInterval(() => {
-      loadMatches();
-      loadDashboard();
-    }, 30000);
+
+    // Auto-refresh
+    setInterval(() => { loadMatches(); loadDashboard(); }, 30000);
+    setInterval(loadLeaderboard, 60000);
   </script>
 </body>
 </html>
