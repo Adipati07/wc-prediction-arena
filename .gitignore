@@ -5,3 +5,5 @@ dist/
 logs/
 landing-page.png
 .pm2/
+refresh-token.py
+*.png
