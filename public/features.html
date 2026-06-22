@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 WC 2026 Prediction Arena - Features</title>
+  <style>
+    :root {
+      --bg: #050510;
+      --card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.06);
+      --text: #e0e0e0;
+      --accent: #10b981;
+      --gold: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', system-ui, sans-serif; 
+      background: var(--bg); 
+      color: var(--text); 
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 { 
+      text-align: center; 
+      font-size: 2.5rem; 
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .feature-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .feature-desc {
+      color: #999;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .feature-endpoint {
+      background: rgba(0,0,0,0.3);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 40px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚀 New Features</h1>
+    
+    <div class="features-grid">
+      <!-- Wallet Authentication -->
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <div class="feature-title">Sui Wallet Authentication</div>
+        <div class="feature-desc">
+          Connect your Sui wallet to authenticate. Sign messages to verify ownership 
+          and create secure sessions. No passwords needed!
+        </div>
+        <div class="feature-endpoint">
+          GET /api/auth/nonce<br>
+          POST /api/auth/verify<br>
+          GET /api/auth/session
+        </div>
+      </div>
+
+      <!-- Prediction History -->
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Prediction History</div>
+        <div class="feature-desc">
+          Track all your predictions with detailed match information. See your accuracy, 
+          points earned, and performance over time.
+        </div>
+        <div class="feature-endpoint">
+          GET /api/history<br>
+          GET /api/stats
+        </div>
+      </div>
+
+      <!-- Live Dashboard -->
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Live Match Dashboard</div>
+        <div class="feature-desc">
+          Real-time match updates with live scores, upcoming matches, and recent results. 
+          Stay updated with the World Cup action!
+        </div>
+        <div class="feature-endpoint">
+          GET /api/dashboard<br>
+          GET /api/timeline/:matchId
+        </div>
+      </div>
+
+      <!-- Leagues -->
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <div class="feature-title">Leagues & Groups</div>
+        <div class="feature-desc">
+          Create private leagues with friends. Share invite codes, compete on leaderboards, 
+          and see who's the best predictor!
+        </div>
+        <div class="feature-endpoint">
+          POST /api/leagues<br>
+          POST /api/leagues/join<br>
+          GET /api/leagues/:id/leaderboard
+        </div>
+      </div>
+    </div>
+
+    <a href="/" class="back-link">← Back to Arena</a>
+  </div>
+</body>
+</html>

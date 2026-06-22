@@ -1,4 +1,4 @@
-import { Match } from "./types.js";
+import { Match } from "../data/types.js";
 
 // Format match for display
 export function formatMatch(match: Match): string {

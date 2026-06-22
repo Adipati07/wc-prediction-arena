@@ -47,7 +47,7 @@ router.get("/matches/finished", async (_req: Request, res: Response) => {
 // Match lookup by ID
 router.get("/match/:id", async (req: Request, res: Response) => {
   try {
-    const match = await getMatch(req.params.id);
+    const match = await getMatch(req.params.id as string);
     res.json({ success: true, found: !!match, match });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
@@ -79,7 +79,7 @@ router.post("/predict", async (req: Request, res: Response) => {
 });
 
 router.get("/predictions/:userId", (req: Request, res: Response) => {
-  const preds = getUserPredictions(req.params.userId);
+  const preds = getUserPredictions(req.params.userId as string);
   res.json({ success: true, count: preds.length, predictions: preds });
 });
 
@@ -91,7 +91,7 @@ router.get("/leaderboard", (_req: Request, res: Response) => {
 });
 
 router.get("/stats/:userId", (req: Request, res: Response) => {
-  const stats = getUserStats(req.params.userId);
+  const stats = getUserStats(req.params.userId as string);
   if (!stats) {
     res.status(404).json({ success: false, error: "User not found." });
     return;
@@ -107,7 +107,7 @@ router.post("/score/:matchId", async (req: Request, res: Response) => {
     res.status(400).json({ success: false, error: "Missing homeScore, awayScore" });
     return;
   }
-  const scored = await scoreMatch(req.params.matchId, homeScore, awayScore);
+  const scored = await scoreMatch(req.params.matchId as string, homeScore, awayScore);
   res.json({ success: true, matchId: req.params.matchId, scored: scored.length, predictions: scored });
 });
 

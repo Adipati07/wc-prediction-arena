@@ -680,3 +680,19 @@ app.listen(config.server.port, "0.0.0.0", () => {
   console.log(`⏰ Auto-score: every 5 minutes`);
   console.log(`\nMemWal: ${config.memwal.key && !config.memwal.key.includes("your-") ? "✅ Configured" : "⚠️  In-memory mode"}\n`);
 });
+
+// Auth routes
+import authRoutes from "./auth/auth-routes.js";
+app.use("/api", authRoutes);
+
+// History routes
+import historyRoutes from "./history/history-routes.js";
+app.use("/api", historyRoutes);
+
+// Dashboard routes
+import dashboardRoutes from "./dashboard/dashboard-routes.js";
+app.use("/api", dashboardRoutes);
+
+// League routes
+import leagueRoutes from "./leagues/league-routes.js";
+app.use("/api", leagueRoutes);
