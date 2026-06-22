@@ -1,0 +1,29 @@
+{
+  "name": "worldcup-prediction-arena",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI-powered FIFA World Cup 2026 Prediction Arena with Walrus Memory",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "worldcup",
+    "prediction",
+    "walrus",
+    "memwal",
+    "sui",
+    "web3",
+    "ai-agent"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@grammyjs/conversations": "^2.1.1",
+    "@grammyjs/runner": "^2.0.3",
+    "grammy": "^1.44.0"
+  }
+}
