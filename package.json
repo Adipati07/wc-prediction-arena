@@ -24,6 +24,14 @@
   "dependencies": {
     "@grammyjs/conversations": "^2.1.1",
     "@grammyjs/runner": "^2.0.3",
-    "grammy": "^1.44.0"
+    "@mysten/sui": "^2.19.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.0.0",
+    "axios": "^1.18.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "grammy": "^1.44.0",
+    "node-cron": "^4.5.0",
+    "typescript": "^6.0.3"
   }
 }
