@@ -7,9 +7,11 @@
 - **Live Match Data** — Real-time FIFA World Cup 2026 scores via worldcup26.ir API
 - **Smart Predictions** — Submit score predictions for upcoming matches
 - **Auto-Scoring** — Automatic scoring when matches finish (every 5 minutes)
+- **Manual Scoring** — Score matches on-demand via API
 - **Leaderboard** — Global rankings with accuracy percentages
-- **Telegram Bot** — Make predictions directly from Telegram
+- **Telegram Bot** — Make predictions directly from Telegram (Grammy)
 - **Walrus Memory** — On-chain storage via MemWal SDK on Sui (in-memory fallback)
+- **Production Ready** — PM2 process management, Cloudflare tunnel, auto-restart
 
 ## 🏅 Scoring System
 
@@ -69,12 +71,14 @@ Bot Commands:
 
 ## 🔧 Tech Stack
 
-- **Runtime:** Node.js + TypeScript
+- **Runtime:** Node.js + TypeScript (ESM)
 - **Framework:** Express.js
 - **Bot:** Grammy (Telegram)
+- **Process Manager:** PM2
+- **Tunnel:** Cloudflare Quick Tunnel
 - **Blockchain:** Sui
 - **Storage:** Walrus Memory (MemWal SDK)
-- **Data:** worldcup26.ir FIFA API
+- **Data:** worldcup26.ir FIFA API (JWT authenticated)
 
 ## 📁 Project Structure
 
