@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leagues | WC 2026 Prediction Arena</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    :root {
+      --bg: #030306;
+      --bg2: #0a0a14;
+      --card: rgba(255,255,255,0.03);
+      --card-hover: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.06);
+      --text: #e8e8e8;
+      --text-dim: #888;
+      --accent: #10b981;
+      --accent-glow: rgba(16,185,129,0.3);
+      --gold: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+    
+    .back-btn:hover { color: var(--text); }
+    
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    
+    .create-btn {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .create-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-dim);
+    }
+    
+    .tab.active {
+      background: var(--accent);
+      color: white;
+    }
+    
+    .tab:hover:not(.active) {
+      background: var(--card-hover);
+    }
+    
+    .leagues-grid {
+      display: grid;
+      gap: 16px;
+    }
+    
+    .league-card {
+      background: var(--card);
+      border: joined 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .league-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    
+    .league-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    
+    .league-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    
+    .league-members {
+      font-size: 12px;
+      color: var(--text-dim);
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    
+    .league-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .league-stat {
+      text-align: center;
+    }
+    
+    .league-stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    
+    .league-stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    
+    .league-code {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 14px;
+    }
+    
+    .copy-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .copy-btn:hover {
+      background: var(--card-hover);
+    }
+    
+    /* Join Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .modal-overlay.show {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 400px;
+      width: 90%;
+    }
+    
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .modal-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .modal-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .modal-btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .modal-btn.primary {
+      background: var(--accent);
+      color: white;
+      border: none;
+    }
+    
+    .modal-btn.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+    }
+    
+    .empty-state h3 {
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">← Back to Arena</a>
+    
+    <div class="page-header">
+      <h1 class="page-title">👥 Leagues</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="create-btn" onclick="showJoinModal()">Join League</button>
+        <button class="create-btn" onclick="showCreateModal()">Create League</button>
+      </div>
+    </div>
+    
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('my')">My Leagues</div>
+      <div class="tab" onclick="switchTab('all')">All Leagues</div>
+    </div>
+    
+    <div class="leagues-grid" id="leagues-grid">
+      <div class="empty-state">
+        <h3>No leagues yet</h3>
+        <p>Create or join a league to compete with friends!</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Create Modal -->
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal">
+      <div class="modal-title">Create League</div>
+      <input type="text" class="modal-input" id="league-name" placeholder="League Name">
+      <input type="text" class="modal-input" id="league-desc" placeholder="Description (optional)">
+      <div class="modal-actions">
+        <button class="modal-btn secondary" onclick="hideModals()">Cancel</button>
+        <button class="modal-btn primary" onclick="createLeague()">Create</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Join Modal -->
+  <div class="modal-overlay" id="join-modal">
+    <div class="modal">
+      <div class="modal-title">Join League</div>
+      <input type="text" class="modal-input" id="join-code" placeholder="Enter invite code">
+      <div class="modal-actions">
+        <button class="modal-btn secondary" onclick="hideModals()">Cancel</button>
+        <button class="modal-btn primary" onclick="joinLeague()">Join</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="toast" id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Success!</span>
+  </div>
+  
+  <script>
+    const API = '';
+    const sessionId = localStorage.getItem('wc-session');
+    let currentTab = 'my';
+    
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = type === 'success' ? '✅' : '❌';
+      document.getElementById('toast-msg').textContent = msg;
+      toast.className = `toast ${type} show`;
+      setTimeout(() => toast.className = 'toast', 3000);
+    }
+    
+    function showCreateModal() {
+      document.getElementById('create-modal').classList.add('show');
+    }
+    
+    function showJoinModal() {
+      document.getElementById('join-modal').classList.add('show');
+    }
+    
+    function hideModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('show'));
+    }
+    
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      loadLeagues();
+    }
+    
+    async function createLeague() {
+      const name = document.getElementById('league-name').value.trim();
+      const description = document.getElementById('league-desc').value.trim();
+      
+      if (!name) {
+        showToast('Please enter a league name', 'error');
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API}/api/leagues`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${sessionId}`
+          },
+          body: JSON.stringify({ name, description })
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          showToast('League created!');
+          hideModals();
+          loadLeagues();
+        } else {
+          showToast(data.error || 'Failed to create', 'error');
+        }
+      } catch (err) {
+        showToast('Network error', 'error');
+      }
+    }
+    
+    async function joinLeague() {
+      const inviteCode = document.getElementById('join-code').value.trim();
+      
+      if (!inviteCode) {
+        showToast('Please enter an invite code', 'error');
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API}/api/leagues/join`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${sessionId}`
+          },
+          body: JSON.stringify({ inviteCode })
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          showToast('Joined league!');
+          hideModals();
+          loadLeagues();
+        } else {
+          showToast(data.error || 'Failed to join', 'error');
+        }
+      } catch (err) {
+        showToast('Network error', 'error');
+      }
+    }
+    
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      showToast('Invite code copied!');
+    }
+    
+    async function loadLeagues() {
+      try {
+        const endpoint = currentTab === 'my' ? '/api/leagues' : '/api/leagues/all';
+        const res = await fetch(`${API}${endpoint}`, {
+          headers: { 'Authorization': `Bearer ${sessionId}` }
+        });
+        const data = await res.json();
+        
+        const grid = document.getElementById('leagues-grid');
+        
+        if (!data.success || !data.leagues || data.leagues.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <h3>No leagues ${currentTab === 'my' ? 'joined yet' : 'available'}</h3>
+              <p>${currentTab === 'my' ? 'Create or join a league to compete with friends!' : 'Be the first to create a league!'}</p>
+            </div>
+          `;
+          return;
+        }
+        
+        grid.innerHTML = data.leagues.map(league => `
+          <div class="league-card">
+            <div class="league-header">
+              <div class="league-name">🏆 ${league.name}</div>
+              <div class="league-members">${league.memberCount || 0} members</div>
+            </div>
+            ${league.description ? `<p style="color:var(--text-dim);font-size:14px;margin-bottom:16px;">${league.description}</p>` : ''}
+            <div class="league-stats">
+              <div class="league-stat">
+                <div class="league-stat-value">${league.memberCount || 0}</div>
+                <div class="league-stat-label">Members</div>
+              </div>
+              <div class="league-stat">
+                <div class="league-stat-value">${league.totalPredictions || 0}</div>
+                <div class="league-stat-label">Predictions</div>
+              </div>
+              <div class="league-stat">
+                <div class="league-stat-value">${league.topScore || 0}</div>
+                <div class="league-stat-label">Top Score</div>
+              </div>
+            </div>
+            <div class="league-code">
+              <span style="flex:1;">Invite: <strong>${league.inviteCode}</strong></span>
+              <button class="copy-btn" onclick="copyCode('${league.inviteCode}')">Copy</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Failed to load leagues:', err);
+      }
+    }
+    
+    loadLeagues();
+  </script>
+</body>
+</html>

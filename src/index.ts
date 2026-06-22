@@ -696,3 +696,7 @@ app.use("/api", dashboardRoutes);
 // League routes
 import leagueRoutes from "./leagues/league-routes.js";
 app.use("/api", leagueRoutes);
+
+// Achievement routes
+import achievementRoutes from "./achievements/achievement-routes.js";
+app.use("/api", achievementRoutes);

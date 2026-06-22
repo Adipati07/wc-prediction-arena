@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Match Details | WC 2026 Prediction Arena</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    :root {
+      --bg: #030306;
+      --bg2: #0a0a14;
+      --card: rgba(255,255,255,0.03);
+      --card-hover: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.06);
+      --text: #e8e8e8;
+      --text-dim: #888;
+      --accent: #10b981;
+      --accent-glow: rgba(16,185,129,0.3);
+      --gold: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+    
+    .back-btn:hover {
+      color: var(--text);
+    }
+    
+    .match-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    
+    .match-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+    
+    .match-status.live {
+      background: rgba(239,68,68,0.1);
+      color: var(--red);
+    }
+    
+    .match-status.upcoming {
+      background: rgba(59,130,246,0.1);
+      color: var(--blue);
+    }
+    
+    .match-status.finished {
+      background: rgba(16,185,129,0.1);
+      color: var(--accent);
+    }
+    
+    .teams-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 24px;
+    }
+    
+    .team {
+      text-align: center;
+    }
+    
+    .team-flag {
+      font-size: 64px;
+      margin-bottom: 12px;
+    }
+    
+    .team-name {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    .score-container {
+      text-align: center;
+    }
+    
+    .score {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    
+    .score-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+    
+    .match-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .info-item {
+      text-align: center;
+    }
+    
+    .info-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    
+    .info-value {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .predict-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    
+    .predict-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .predict-form {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    
+    .predict-input {
+      width: 80px;
+      height: 60px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+    }
+    
+    .predict-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+    }
+    
+    .predict-vs {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-dim);
+    }
+    
+    .predict-btn {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 20px;
+      width: 100%;
+    }
+    
+    .predict-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+    
+    .predictions-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    
+    .predictions-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .prediction-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .prediction-item:last-child {
+      border-bottom: none;
+    }
+    
+    .prediction-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .prediction-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    
+    .prediction-score {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    
+    .prediction-status {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    
+    .prediction-status.correct {
+      background: rgba(16,185,129,0.1);
+      color: var(--accent);
+    }
+    
+    .prediction-status.wrong {
+      background: rgba(239,68,68,0.1);
+      color: var(--red);
+    }
+    
+    .prediction-status.pending {
+      background: rgba(59,130,246,0.1);
+      color: var(--blue);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-dim);
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">← Back to Matches</a>
+    
+    <div class="match-header" id="match-header">
+      Loading...
+    </div>
+    
+    <div class="predict-section" id="predict-section" style="display:none;">
+      <div class="predict-title">Make Your Prediction</div>
+      <div class="predict-form">
+        <input type="number" class="predict-input" id="home-score" min="0" max="20" placeholder="0">
+        <span class="predict-vs">-</span>
+        <input type="number" class="predict-input" id="away-score" min="0" max="20" placeholder="0">
+      </div>
+      <button class="predict-btn" onclick="submitPrediction()">Submit Prediction</button>
+    </div>
+    
+    <div class="predictions-list">
+      <div class="predictions-title">Predictions</div>
+      <div id="predictions-container">
+        <div class="empty-state">No predictions yet</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="toast" id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Success!</span>
+  </div>
+  
+  <script>
+    const API = '';
+    const matchId = new URLSearchParams(window.location.search).get('id');
+    
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const msgEl = document.getElementById('toast-msg');
+      
+      icon.textContent = type === 'success' ? '✅' : '❌';
+      msgEl.textContent = msg;
+      toast.className = `toast ${type} show`;
+      
+      setTimeout(() => toast.className = 'toast', 3000);
+    }
+    
+    function getFlag(team) {
+      const flags = {
+        'Qatar': '🇶🇦', 'Ecuador': '🇪🇨', 'Senegal': '🇸🇳', 'Netherlands': '🇳🇱',
+        'England': '🏴󠁧󠁢󠁥󠁮󠁧󠁿', 'Iran': '🇮🇷', 'USA': '🇺🇸', 'Wales': '🏴󠁧󠁢󠁷󠁬󠁳󠁿',
+        'Argentina': '🇦🇷', 'Saudi Arabia': '🇸🇦', 'Mexico': '🇲🇽', 'Poland': '🇵🇱',
+        'France': '🇫🇷', 'Australia': '🇦🇺', 'Denmark': '🇩🇰', 'Tunisia': '🇹🇳',
+        'Spain': '🇪🇸', 'Costa Rica': '🇨🇷', 'Germany': '🇩🇪', 'Japan': '🇯🇵',
+        'Belgium': '🇧🇪', 'Canada': '🇨🇦', 'Morocco': '🇲🇦', 'Croatia': '🇭🇷',
+        'Brazil': '🇧🇷', 'Serbia': '🇷🇸', 'Switzerland': '🇨🇭', 'Cameroon': '🇨🇲',
+        'Portugal': '🇵🇹', 'Ghana': '🇬🇭', 'Uruguay': '🇺🇾', 'South Korea': '🇰🇷',
+      };
+      return flags[team] || '🏳️';
+    }
+    
+    async function loadMatch() {
+      if (!matchId) {
+        document.getElementById('match-header').innerHTML = '<div class="empty-state">No match ID provided</div>';
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API}/api/match/${matchId}`);
+        const data = await res.json();
+        
+        if (data.success && data.match) {
+          const match = data.match;
+          const status = match.finished === 'TRUE' ? 'finished' : match.time_elapsed === 'notstarted' ? 'upcoming' : 'live';
+          
+          document.getElementById('match-header').innerHTML = `
+            <div class="match-status ${status}">
+              ${status === 'live' ? '🔴 LIVE' : status === 'upcoming' ? '⏰ Upcoming' : '✅ Finished'}
+              ${status === 'live' ? ` • ${match.time_elapsed}` : ''}
+            </div>
+            <div class="teams-container">
+              <div class="team">
+                <div class="team-flag">${getFlag(match.home_team_name_en)}</div>
+                <div class="team-name">${match.home_team_name_en}</div>
+              </div>
+              <div class="score-container">
+                <div class="score">${status === 'finished' || status === 'live' ? `${match.home_score ?? 0} - ${match.away_score ?? 0}` : 'vs'}</div>
+                <div class="score-label">${status === 'finished' ? 'Final Score' : status === 'live' ? 'Current Score' : 'Match Day'}</div>
+              </div>
+              <div class="team">
+                <div class="team-flag">${getFlag(match.away_team_name_en)}</div>
+                <div class="team-name">${match.away_team_name_en}</div>
+              </div>
+            </div>
+            <div class="match-info">
+              <div class="info-item">
+                <div class="info-label">Group</div>
+                <div class="info-value">${match.group}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Date</div>
+                <div class="info-value">${new Date(match.local_date).toLocaleDateString()}</div>
+              </div>
+              <div class="info-item">
+                <div class="info-label">Match ID</div>
+                <div class="info-value">#${match.id}</div>
+              </div>
+            </div>
+          `;
+          
+          if (status === 'upcoming') {
+            document.getElementById('predict-section').style.display = 'block';
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load match:', err);
+      }
+    }
+    
+    async function submitPrediction() {
+      const homeScore = document.getElementById('home-score').value;
+      const awayScore = document.getElementById('away-score').value;
+      
+      if (homeScore === '' || awayScore === '') {
+        showToast('Please enter scores', 'error');
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API}/api/predict`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: localStorage.getItem('wc-session') || 'anonymous',
+            username: 'User',
+            matchId,
+            homeScore: parseInt(homeScore),
+            awayScore: parseInt(awayScore)
+          })
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          showToast('Prediction saved!');
+          loadMatch(); // Reload to show updated predictions
+        } else {
+          showToast(data.error || 'Failed to save', 'error');
+        }
+      } catch (err) {
+        showToast('Network error', 'error');
+      }
+    }
+    
+    loadMatch();
+  </script>
+</body>
+</html>

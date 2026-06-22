@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | WC 2026 Prediction Arena</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    :root {
+      --bg: #030306;
+      --bg2: #0a0a14;
+      --card: rgba(255,255,255,0.03);
+      --card-hover: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.06);
+      --text: #e8e8e8;
+      --text-dim: #888;
+      --accent: #10b981;
+      --accent-glow: rgba(16,185,129,0.3);
+      --gold: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+    
+    .back-btn:hover {
+      color: var(--text);
+    }
+    
+    .profile-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+    
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 800;
+    }
+    
+    .profile-info h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    
+    .profile-address {
+      font-size: 14px;
+      color: var(--text-dim);
+      font-family: monospace;
+    }
+    
+    .profile-member {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.gold { color: var(--gold); }
+    .stat-value.blue { color: var(--blue); }
+    .stat-value.purple { color: var(--purple); }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .achievements-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    
+    .achievement-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    
+    .achievement-card.unlocked {
+      border-color: var(--accent);
+      background: rgba(16,185,129,0.05);
+    }
+    
+    .achievement-card.locked {
+      opacity: 0.5;
+    }
+    
+    .achievement-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+    
+    .achievement-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .achievement-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    
+    .predictions-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    
+    .prediction-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .prediction-item:last-child {
+      border-bottom: none;
+    }
+    
+    .prediction-match {
+      flex: 1;
+    }
+    
+    .prediction-teams {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .prediction-date {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+    
+    .prediction-score {
+      font-weight: 700;
+      font-size: 18px;
+      margin: 0 20px;
+    }
+    
+    .prediction-result {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    
+    .prediction-result.correct {
+      background: rgba(16,185,129,0.1);
+      color: var(--accent);
+    }
+    
+    .prediction-result.wrong {
+      background: rgba(239,68,68,0.1);
+      color: var(--red);
+    }
+    
+    .prediction-result.pending {
+      background: rgba(59,130,246,0.1);
+      color: var(--blue);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-dim);
+    }
+    
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">← Back to Arena</a>
+    
+    <div class="profile-header" id="profile-header">
+      <div class="profile-avatar" id="avatar">?</div>
+      <div class="profile-info">
+        <h1 id="username">Loading...</h1>
+        <div class="profile-address" id="address">...</div>
+        <div class="profile-member" id="member-since">Member since: ...</div>
+      </div>
+    </div>
+    
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value accent" id="total-predictions">0</div>
+        <div class="stat-label">Predictions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value gold" id="total-points">0</div>
+        <div class="stat-label">Points</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value blue" id="accuracy">0%</div>
+        <div class="stat-label">Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value purple" id="best-streak">0</div>
+        <div class="stat-label">Best Streak</div>
+      </div>
+    </div>
+    
+    <div class="achievements-section">
+      <div class="section-title">🏆 Achievements</div>
+      <div class="achievements-grid" id="achievements-grid">
+        <div class="empty-state">Loading achievements...</div>
+      </div>
+    </div>
+    
+    <div class="predictions-section">
+      <div class="section-title">📊 Recent Predictions</div>
+      <div id="predictions-list">
+        <div class="empty-state">Loading predictions...</div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    const API = '';
+    const sessionId = localStorage.getItem('wc-session');
+    
+    async function loadProfile() {
+      if (!sessionId) {
+        document.getElementById('profile-header').innerHTML = '<div class="empty-state">Please connect your wallet first</div>';
+        return;
+      }
+      
+      try {
+        const res = await fetch(`${API}/api/profile`, {
+          headers: { 'Authorization': `Bearer ${sessionId}` }
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          const profile = data.profile;
+          
+          document.getElementById('avatar').textContent = profile.username.charAt(0).toUpperCase();
+          document.getElementById('username').textContent = profile.username;
+          document.getElementById('address').textContent = profile.address;
+          document.getElementById('member-since').textContent = `Member since: ${new Date(profile.memberSince).toLocaleDateString()}`;
+          
+          document.getElementById('total-predictions').textContent = profile.stats.totalPredictions;
+          document.getElementById('total-points').textContent = profile.stats.totalPoints;
+          document.getElementById('accuracy').textContent = `${profile.stats.accuracy}%`;
+          document.getElementById('best-streak').textContent = profile.stats.bestStreak;
+        }
+      } catch (err) {
+        console.error('Failed to load profile:', err);
+      }
+    }
+    
+    async function loadAchievements() {
+      if (!sessionId) return;
+      
+      try {
+        const res = await fetch(`${API}/api/achievements`, {
+          headers: { 'Authorization': `Bearer ${sessionId}` }
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          const grid = document.getElementById('achievements-grid');
+          grid.innerHTML = data.achievements.map(a => `
+            <div class="achievement-card ${a.unlocked ? 'unlocked' : 'locked'}">
+              <div class="achievement-icon">${a.icon}</div>
+              <div class="achievement-name">${a.name}</div>
+              <div class="achievement-desc">${a.description}</div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Failed to load achievements:', err);
+      }
+    }
+    
+    async function loadPredictions() {
+      if (!sessionId) return;
+      
+      try {
+        const res = await fetch(`${API}/api/history`, {
+          headers: { 'Authorization': `Bearer ${sessionId}` }
+        });
+        const data = await res.json();
+        
+        if (data.success) {
+          const list = document.getElementById('predictions-list');
+          
+          if (data.predictions.length === 0) {
+            list.innerHTML = '<div class="empty-state">No predictions yet. Start predicting!</div>';
+            return;
+          }
+          
+          list.innerHTML = data.predictions.slice(0, 10).map(pred => `
+            <div class="prediction-item">
+              <div class="prediction-match">
+                <div class="prediction-teams">${pred.homeTeam} vs ${pred.awayTeam}</div>
+                <div class="prediction-date">${new Date(pred.timestamp).toLocaleDateString()}</div>
+              </div>
+              <div class="prediction-score">${pred.predictedHomeScore} - ${pred.predictedAwayScore}</div>
+              <div class="prediction-result ${pred.status}">${pred.status === 'correct_score' ? '💎 Exact' : pred.status === 'correct_result' ? '✅ Correct' : pred.status === 'wrong' ? '❌ Wrong' : '⏳ Pending'}</div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Failed to load predictions:', err);
+      }
+    }
+    
+    loadProfile();
+    loadAchievements();
+    loadPredictions();
+  </script>
+</body>
+</html>
